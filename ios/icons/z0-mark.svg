@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="ZeroShock Z0">
+  <defs>
+    <linearGradient id="zsBg" x1="54" y1="0" x2="54" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A2E6E" />
+      <stop offset="100%" stop-color="#1565C0" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="108" height="108" rx="24" fill="url(#zsBg)" />
+  <!-- Mitad superior (blanco puro): monograma circular Z0 con barra superior y corte diagonal -->
+  <path fill="#FFFFFF" fill-rule="nonzero" d="M29.73,48.00 A25.0,25.0 0 0,1 78.75,57.50 L73.49,57.50 A19.8,19.8 0 0,0 37.67,42.80 L65.80,42.80 L55.20,53.00 L48.80,53.00 L54.00,48.00 Z" />
+  <!-- Mitad inferior (azul hielo): espejo rotacional exacto a 180 grados alrededor de (54, 54) -->
+  <path fill="#BBDEFB" fill-rule="nonzero" d="M78.27,60.00 A25.0,25.0 0 0,1 29.25,50.50 L34.51,50.50 A19.8,19.8 0 0,0 70.33,65.20 L42.20,65.20 L52.80,55.00 L59.20,55.00 L54.00,60.00 Z" />
+</svg>
