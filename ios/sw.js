@@ -7,7 +7,7 @@
  * - Bloquea implícitamente cualquier origen externo (solo atiende `url.origin === self.location.origin`).
  */
 
-const CACHE_NAME = "zeroshock-ios-v1";
+const CACHE_NAME = "zeroshock-ios-v2";
 
 const PRECACHE_ASSETS = [
   "./",

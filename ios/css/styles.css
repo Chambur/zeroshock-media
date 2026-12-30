@@ -91,6 +91,8 @@ html {
   color: var(--zs-text);
   -webkit-text-size-adjust: 100%;
   touch-action: manipulation;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -100,6 +102,7 @@ body {
   background-color: var(--zs-bg);
   color: var(--zs-text);
   overflow-x: hidden;
+  max-width: 100%;
 }
 
 body.modal-open {
@@ -158,6 +161,7 @@ summary:focus-visible,
   position: relative;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 .app-shell.has-bottom-nav {
@@ -1915,6 +1919,8 @@ summary:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .form-label-row {
@@ -1932,14 +1938,26 @@ summary:focus-visible,
 
 .text-input {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   height: 44px;
   padding: 0 13px;
   border-radius: 12px;
   border: 1.5px solid var(--zs-border);
   background: var(--zs-container);
   color: var(--zs-text);
-  font-size: 0.95rem;
+  font-size: 1rem;
   transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+input[type="date"].text-input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  line-height: 41px;
 }
 
 .text-input:focus {
@@ -1956,6 +1974,10 @@ summary:focus-visible,
   display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
   padding: 6px 14px;
   border-radius: 16px;
   border: 2px solid var(--zs-border);
@@ -1969,7 +1991,9 @@ summary:focus-visible,
 }
 
 .amount-input {
-  flex: 1;
+  flex: 1 1 0;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
   border: none;
   background: transparent;
@@ -2075,6 +2099,8 @@ summary:focus-visible,
   -webkit-backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;
+  overflow: hidden;
+  max-width: 100%;
   animation: zsScrimIn 0.16s ease;
 }
 
@@ -2135,6 +2161,10 @@ summary:focus-visible,
 .sheet-body {
   padding: 14px 16px;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -2276,6 +2306,7 @@ summary:focus-visible,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
   padding-top: 8px;
   border-top: 1px solid var(--zs-border);
