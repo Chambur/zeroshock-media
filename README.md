@@ -13,6 +13,24 @@
 
 A diferencia de instalar un `.ipa` sin firmar (que caduca cada 7 días y requiere ordenador), **ZeroShock iOS** funciona como una **Web App instalable (PWA)** gratuita y sin caducidad: una vez cargada la primera vez, se guarda entera en tu iPhone y funciona incluso en **Modo Avión**.
 
+### ⚖️ Diferencias importantes: Android vs. iPhone
+
+Para evitar confusiones, la interfaz, gráficos, categorías, recurrentes, personalización, idiomas y copias de seguridad son **idénticos** en ambas plataformas, pero por restricciones del sistema operativo de Apple existen estas diferencias en la captura de movimientos:
+
+| Característica | Android (APK nativo) | iPhone / iPad (PWA offline) |
+|---|---|---|
+| **Lectura automática de notificaciones bancarias / Wallet** | ✅ Sí (en local, con lista blanca de bancos españoles y Google Wallet) | ❌ No (iOS no permite a apps ni PWAs leer notificaciones de bancos en segundo plano) |
+| **Bandeja «Por revisar» de avisos bancarios** | ✅ Sí | ❌ No aplica |
+| **Registro manual rápido (`+ Añadir`)** | ✅ Sí | ✅ Sí (uso principal en iPhone, tipo control rápido con sugerencia automática de categoría) |
+| **Registro con Apple Pay (app *Atajos* de iPhone)** | — | ✅ Opcional (automatización *Transacción → Abrir URL* con importe y comercio rellenados o `&autosave=1`) |
+| **Gastos e ingresos recurrentes mensuales** | ✅ Sí | ✅ Sí |
+| **Gráfico Donut, `Detalles` editables, Personalización, Idiomas y Modos de saldo** | ✅ Sí | ✅ Sí (paridad 1-a-1) |
+| **Privacidad / Red** | Sin permiso `INTERNET` en Android | Política CSP `connect-src 'none'` + caché offline en Modo Avión |
+| **Almacenamiento local** | Base de datos local (`Room` / SQLite) | Base de datos local de Safari (`IndexedDB`) *(haz backup JSON antes de borrar datos de Safari)* |
+| **Copia de seguridad JSON `v2` y CSV** | ✅ Intercambiable con iPhone | ✅ Intercambiable con Android |
+
+> **Resumen claro:** en **Android** ZeroShock puede registrar tus pagos automáticamente leyendo las notificaciones de tu banco/Wallet; en **iPhone** funciona como un **control manual rápido + recurrentes mensuales** (y opcionalmente semiautomático con tus pagos de **Apple Pay** mediante la app *Atajos*).
+
 ### Cómo instalarla en tu iPhone (30 segundos)
 
 1. Abre **[https://chambur.github.io/zeroshock-media/ios/](https://chambur.github.io/zeroshock-media/ios/)** en **Safari** *(importante: en iPhone debe ser Safari para poder añadirla como app)*.
