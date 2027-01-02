@@ -17,7 +17,7 @@ import {
   resolveSelectedSlice,
   toggleCategorySelection
 } from "../domain/donutLogic.js";
-import { formatCentsToEuros } from "../domain/money.js";
+import { formatCentsToEuros, resolveMonthRollover } from "../domain/money.js";
 import { parseShortcutParams } from "../domain/shortcutParser.js";
 import {
   buildCsvLabels,
@@ -47,6 +47,9 @@ import { renderSettingsView } from "./settingsView.js";
 import { renderAppearanceView } from "./appearanceView.js";
 
 const nowInit = new Date();
+let lastObservedYear = nowInit.getFullYear();
+let lastObservedMonth = nowInit.getMonth() + 1;
+let isHandlingResume = false;
 
 const store = new IndexedDbStore();
 const preferences = new PreferencesStore();
@@ -905,18 +908,56 @@ async function bootstrap() {
     showToast(t("toast_recurring_generated_other", generatedRecurring));
   }
 
-  document.addEventListener("visibilitychange", async () => {
-    if (document.visibilityState !== "visible") return;
-    const generated = await repository.processDueRecurringExpenses();
-    if (generated > 0) {
-      await refreshData();
-      render({ preserveScroll: true });
-      showToast(
-        generated === 1
-          ? t("toast_recurring_generated_one")
-          : t("toast_recurring_generated_other", generated)
-      );
+  const handleAppResumed = async () => {
+    if (isHandlingResume) return;
+    isHandlingResume = true;
+    try {
+      const now = new Date();
+      const oldMonthKey = `${lastObservedYear}-${String(lastObservedMonth).padStart(2, "0")}`;
+      const rollover = resolveMonthRollover({
+        selectedYear: state.year,
+        selectedMonth: state.month,
+        lastObservedYear,
+        lastObservedMonth,
+        nowYear: now.getFullYear(),
+        nowMonth: now.getMonth() + 1
+      });
+      lastObservedYear = rollover.lastObservedYear;
+      lastObservedMonth = rollover.lastObservedMonth;
+
+      if (rollover.didAdvanceSelectedMonth) {
+        state.year = rollover.selectedYear;
+        state.month = rollover.selectedMonth;
+        state.selectedChartCategoryId = null;
+        if (state.csvExportMonthKey === oldMonthKey) {
+          state.csvExportMonthKey = `${state.year}-${String(state.month).padStart(2, "0")}`;
+        }
+      }
+
+      const generated = await repository.processDueRecurringExpenses(now);
+      if (rollover.didAdvanceSelectedMonth || generated > 0) {
+        await refreshData();
+        render({ preserveScroll: !rollover.didAdvanceSelectedMonth });
+        if (generated > 0) {
+          showToast(
+            generated === 1
+              ? t("toast_recurring_generated_one")
+              : t("toast_recurring_generated_other", generated)
+          );
+        }
+      }
+    } finally {
+      isHandlingResume = false;
     }
+  };
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      handleAppResumed();
+    }
+  });
+  window.addEventListener("pageshow", () => {
+    handleAppResumed();
   });
 
   registerServiceWorker();

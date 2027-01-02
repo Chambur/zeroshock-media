@@ -363,3 +363,37 @@ export function yearBoundsMillis(year, { utc = false } = {}) {
   const endExclusiveMillis = new Date(year + 1, 0, 1, 0, 0, 0, 0).getTime();
   return { startMillis, endExclusiveMillis };
 }
+
+/**
+ * Resuelve el salto automático de mes al volver la PWA a primer plano tras cruzar de mes.
+ * Solo avanza el mes seleccionado si el usuario estaba viendo el mes actual anterior;
+ * si estaba consultando un mes pasado a propósito, respeta su selección.
+ */
+export function resolveMonthRollover({
+  selectedYear,
+  selectedMonth,
+  lastObservedYear,
+  lastObservedMonth,
+  nowYear,
+  nowMonth
+}) {
+  const calendarChanged = nowYear !== lastObservedYear || nowMonth !== lastObservedMonth;
+  if (!calendarChanged) {
+    return {
+      selectedYear,
+      selectedMonth,
+      lastObservedYear,
+      lastObservedMonth,
+      didAdvanceSelectedMonth: false
+    };
+  }
+  const wasViewingCurrentMonth =
+    selectedYear === lastObservedYear && selectedMonth === lastObservedMonth;
+  return {
+    selectedYear: wasViewingCurrentMonth ? nowYear : selectedYear,
+    selectedMonth: wasViewingCurrentMonth ? nowMonth : selectedMonth,
+    lastObservedYear: nowYear,
+    lastObservedMonth: nowMonth,
+    didAdvanceSelectedMonth: wasViewingCurrentMonth
+  };
+}

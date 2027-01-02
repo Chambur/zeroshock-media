@@ -5,7 +5,7 @@
 > **Cero cuentas · Cero servidores · Cero anuncios · 100% en tu dispositivo.**
 
 - **iPhone / iPad (Web App / PWA 100% Offline):** 👉 **[Abrir ZeroShock iOS](https://chambur.github.io/zeroshock-media/ios/)**
-- **Android (APK nativo v1.7, sin permiso `INTERNET`):** 👉 **[Descargar última versión (APK)](https://github.com/Chambur/zeroshock-media/releases/latest)**
+- **Android (APK nativo v1.8, sin permiso `INTERNET`):** 👉 **[Descargar última versión (ZeroShock.apk)](https://github.com/Chambur/zeroshock-media/releases/latest/download/ZeroShock.apk)** · **[Ver Release v1.8 y SHA-256](https://github.com/Chambur/zeroshock-media/releases/latest)**
 
 ---
 
@@ -20,6 +20,7 @@ Para evitar confusiones, la interfaz, gráficos, categorías, recurrentes, perso
 | Característica | Android (APK nativo) | iPhone / iPad (PWA offline) |
 |---|---|---|
 | **Lectura automática de notificaciones bancarias / Wallet** | ✅ Sí (en local, con lista blanca de bancos españoles y Google Wallet) | ❌ No (iOS no permite a apps ni PWAs leer notificaciones de bancos en segundo plano) |
+| **Soporte Multi-Cuenta** | ✅ Sí (v1.8: varias cuentas con saldo individual y total consolidado) | ⏳ Próximamente (1 cuenta principal en PWA) |
 | **Bandeja «Por revisar» de avisos bancarios** | ✅ Sí | ❌ No aplica |
 | **Registro manual rápido (`+ Añadir`)** | ✅ Sí | ✅ Sí (uso principal en iPhone, tipo control rápido con sugerencia automática de categoría) |
 | **Registro con Apple Pay (app *Atajos* de iPhone)** | — | ✅ Opcional (automatización *Transacción → Abrir URL* con importe y comercio rellenados o `&autosave=1`) |
