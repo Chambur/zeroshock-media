@@ -6,6 +6,7 @@
 
 - **iPhone / iPad (Web App / PWA 100% Offline):** 👉 **[Abrir ZeroShock iOS](https://chambur.github.io/zeroshock-media/ios/)**
 - **Android (APK nativo v1.8, sin permiso `INTERNET`):** 👉 **[Descargar última versión (ZeroShock.apk)](https://github.com/Chambur/zeroshock-media/releases/latest/download/ZeroShock.apk)** · **[Ver Release v1.8 y SHA-256](https://github.com/Chambur/zeroshock-media/releases/latest)**
+- **Historial de novedades y fallos corregidos:** 👉 **[Ver CHANGELOG.md](./CHANGELOG.md)** · **[Todos los Releases](https://github.com/Chambur/zeroshock-media/releases)**
 
 ---
 
@@ -90,3 +91,15 @@ Para evitar confusiones, la interfaz, gráficos, categorías, recurrentes, perso
 - **Exportar / Importar CSV:** Compatible con Excel, Numbers y Google Sheets (codificación UTF-8 con BOM).
 
 > **Consejo para iPhone:** Al igual que cualquier app 100% offline sin nube, recuerda exportar una copia de seguridad JSON de vez en cuando (en *Archivos* o tu almacenamiento preferido) si vas a borrar el historial/datos de Safari o cambiar de teléfono.
+
+---
+
+## 🆕 Últimos cambios y fallos corregidos
+
+- **Android `v1.8` (2027-01-02):**
+  - ✨ **Soporte Multi-Cuenta** (varias cuentas con icono/color, saldo por cuenta + total consolidado, destino automático en la cuenta activa, cambio de cuenta al editar, recurrentes por cuenta, Backup JSON `v3` y CSV con columna `Cuenta`).
+  - 🐛 **Corregido:** cambio automático al mes actual al volver a abrir la app tras haberla dejado en segundo plano en un cambio de mes (respetando tu vista si estabas mirando un mes pasado).
+- **iPhone PWA `v3` (2027-01-02):**
+  - 🐛 **Corregido:** cambio automático de mes al volver de segundo plano y eliminación del scroll lateral/auto-zoom en Safari al añadir un movimiento (`v2`).
+
+👉 Consulta el listado detallado de todas las versiones y correcciones en **[CHANGELOG.md](./CHANGELOG.md)** y en la pestaña **[Releases](https://github.com/Chambur/zeroshock-media/releases)**.
